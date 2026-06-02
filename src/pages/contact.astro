@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../data/site';
+import { localBusinessSchema, breadcrumbSchema } from '../data/schema';
+
+const title = 'Get a Window Cleaning Quote in Des Moines | DMWC';
+const description =
+  'Contact Des Moines Window Cleaners for a free quote. Family-owned, licensed, and insured window cleaning across the Des Moines metro. Call (515) 314-2280.';
+const jsonld = [
+  localBusinessSchema,
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]),
+];
+const phoneSvg = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+const mailSvg = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>`;
+const clockSvg = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`;
+const pinSvg = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+---
+<Layout title={title} description={description} path="/contact/" jsonld={jsonld}>
+  <section class="hero hero--page" style="background-image:url('/images/storefront-window-cleaning-des-moines-office.jpg');">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="color:rgba(255,255,255,0.8);">
+        <a href="/" style="color:rgba(255,255,255,0.8);">Home</a> &rsaquo; Contact
+      </nav>
+      <h1>Get a Free Window Cleaning Quote</h1>
+      <p class="subhead">Tell us about your home or business and we will get right back to you with a clear quote.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split" style="align-items:start;">
+      <div>
+        <h2>Contact Us</h2>
+        <p class="lead">
+          We serve the entire {site.metroName}. Reach out by phone, email, or the form, whatever is easiest for you.
+        </p>
+        <ul style="list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:1.2rem;">
+          <li style="display:flex;gap:0.9rem;align-items:flex-start;">
+            <span style="color:var(--aqua);"><Fragment set:html={phoneSvg} /></span>
+            <span><strong style="color:var(--navy);">Phone</strong><br /><a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a></span>
+          </li>
+          <li style="display:flex;gap:0.9rem;align-items:flex-start;">
+            <span style="color:var(--aqua);"><Fragment set:html={mailSvg} /></span>
+            <span><strong style="color:var(--navy);">Email</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></span>
+          </li>
+          <li style="display:flex;gap:0.9rem;align-items:flex-start;">
+            <span style="color:var(--aqua);"><Fragment set:html={clockSvg} /></span>
+            <span><strong style="color:var(--navy);">Hours</strong><br />{site.hoursDisplay}</span>
+          </li>
+          <li style="display:flex;gap:0.9rem;align-items:flex-start;">
+            <span style="color:var(--aqua);"><Fragment set:html={pinSvg} /></span>
+            <span><strong style="color:var(--navy);">Service Area</strong><br />We are a service-area business. We come to you across the {site.metroName}.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:1rem;">Request Your Free Quote</h3>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+</Layout>

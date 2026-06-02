@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { site } from '../data/site';
+import { localBusinessSchema, breadcrumbSchema } from '../data/schema';
+
+const title = 'About Des Moines Window Cleaners | Family-Owned, Local';
+const description =
+  'Des Moines Window Cleaners is a family-owned, licensed and insured window cleaning company serving the Des Moines metro for 5 years. Learn about our team.';
+const jsonld = [
+  localBusinessSchema,
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]),
+];
+const values = [
+  ['Fully licensed and insured', 'We carry full insurance so your property and our crew are protected on every job. We are happy to provide proof.'],
+  ['Local Des Moines service', 'We live and work in the metro. We know the neighborhoods, the weather, and the kind of buildup local homes deal with.'],
+  ['Respectful of your property', 'We protect your landscaping, work carefully around siding and gutters, and treat your home or business like our own.'],
+  ['Clear pricing and honest communication', 'You get the full price before we start, and we keep you informed from quote to finish.'],
+];
+---
+<Layout title={title} description={description} path="/about/" jsonld={jsonld}>
+  <section class="hero hero--page" style="background-image:url('/images/residential-window-cleaning-des-moines-ladder.jpg');">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="color:rgba(255,255,255,0.8);">
+        <a href="/" style="color:rgba(255,255,255,0.8);">Home</a> &rsaquo; About
+      </nav>
+      <h1>About Des Moines Window Cleaners</h1>
+      <p class="subhead">A family-owned window and exterior cleaning company serving the {site.metroName}.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:820px;">
+      <div class="prose">
+        <h2>Our Story</h2>
+        <p class="lead">
+          Des Moines Window Cleaners started as a family business with a simple goal: do careful, honest work and
+          treat every customer like a neighbor. Over the past 5 years, we have grown by word of mouth, cleaning
+          windows and exteriors for homes and businesses across the {site.metroName}.
+        </p>
+        <p class="lead">
+          We are local. We are not a national chain or a franchise, and we do not run our calls through a call
+          center. When you reach out, you connect with the family that does the work. That is how we keep our
+          standards high and our communication clear.
+        </p>
+
+        <h2>What We Do</h2>
+        <p class="lead">
+          We clean residential and commercial windows, inside and out, along with pressure washing, gutter cleaning,
+          and screen cleaning. From a single-story home in Beaverdale to a multi-story storefront downtown, we bring
+          professional equipment, careful technique, and streak-free results to every job.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section__intro">
+        <span class="eyebrow">Our Values</span>
+        <h2>What You Can Count On</h2>
+      </div>
+      <div class="grid grid-2">
+        {values.map(([h, p]) => (
+          <div class="card"><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Our Promise</span>
+        <h2>Work You Can Trust</h2>
+        <p class="lead">
+          We promise careful work, clear pricing, and reliable scheduling. If something is not right, we make it
+          right. That is how a family-owned business earns repeat customers and referrals across the Des Moines
+          metro.
+        </p>
+        <p class="lead">We serve {site.metroName} homes and businesses and would be glad to earn your trust.</p>
+        <a href="/contact/" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+      <img src="/images/clean-home-exterior-des-moines-window-cleaners.jpg" alt="Clean Des Moines area home with bright, streak-free windows" loading="lazy" decoding="async" width="700" height="467" />
+    </div>
+  </section>
+
+  <CtaBlock />
+</Layout>

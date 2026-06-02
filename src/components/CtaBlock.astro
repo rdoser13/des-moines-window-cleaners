@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+export interface Props { heading?: string; text?: string; }
+const {
+  heading = 'Ready for Cleaner Windows?',
+  text = `Request a free quote from a local, family-owned window cleaning company serving the ${site.metroName}.`,
+} = Astro.props;
+---
+<section class="section section--navy">
+  <div class="container text-center">
+    <h2>{heading}</h2>
+    <p style="max-width:600px;margin:0 auto 1.8rem;font-size:1.15rem;">{text}</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a href="/contact/" class="btn btn-primary">Get a Free Quote</a>
+      <a href={`tel:${site.phoneE164}`} class="btn btn-outline-white">Call {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

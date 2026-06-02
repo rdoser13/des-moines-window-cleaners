@@ -1,0 +1,41 @@
+---
+import LegalLayout from '../components/LegalLayout.astro';
+import { site } from '../data/site';
+const effectiveDate = 'June 2, 2026';
+---
+<LegalLayout
+  title="Disclaimer | Des Moines Window Cleaners"
+  description="General disclaimer for the Des Moines Window Cleaners website, covering informational content, service outcomes, and estimate-only pricing notices for the metro."
+  path="/disclaimer/"
+  heading="Disclaimer"
+  pageName="Disclaimer"
+>
+  <p><strong>Effective date:</strong> {effectiveDate}</p>
+
+  <h2>Informational Purposes</h2>
+  <p>
+    The content on this website is provided for general informational purposes only. While we work to keep it
+    accurate and up to date, we make no guarantees about the completeness or accuracy of the information.
+  </p>
+
+  <h2>No Guarantee of Outcomes</h2>
+  <p>
+    Results can vary based on the condition of your windows, surfaces, and property. Nothing on this site should be
+    taken as a guarantee of a specific outcome.
+  </p>
+
+  <h2>Pricing</h2>
+  <p>
+    Any prices or ranges shown on this site are estimates only. Final pricing requires an on-site assessment of your
+    specific job and may differ from the figures shown here.
+  </p>
+
+  <h2>Licensing and Insurance</h2>
+  <p>Des Moines Window Cleaners is a licensed and insured window and exterior cleaning company serving the {site.metroName}.</p>
+
+  <h2>Contact Us</h2>
+  <p>
+    Questions? Reach us at <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a> or
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalLayout>

@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import LocationPage from '../components/LocationPage.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+import { cities } from '../data/cities';
+import { serviceSchema, breadcrumbSchema, faqSchema, localBusinessSchema } from '../data/schema';
+
+// Single root-level dynamic route handles BOTH service pages and city pages.
+export function getStaticPaths() {
+  const servicePaths = services.map((s) => ({
+    params: { slug: s.slug },
+    props: { kind: 'service', service: s },
+  }));
+  const cityPaths = cities.map((c) => ({
+    params: { slug: c.slug },
+    props: { kind: 'city', city: c },
+  }));
+  return [...servicePaths, ...cityPaths];
+}
+
+const props = Astro.props as any;
+const kind = props.kind;
+
+let title = '';
+let description = '';
+let path = '';
+let jsonld: object[] = [];
+
+if (kind === 'service') {
+  const service = props.service;
+  path = `/${service.slug}/`;
+  title = service.metaTitle;
+  description = service.metaDescription;
+  jsonld = [
+    serviceSchema(service.name, service.heroSubhead, path),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services/' },
+      { name: service.name, path },
+    ]),
+    faqSchema(service.faqs),
+  ];
+} else {
+  const city = props.city;
+  path = `/${city.slug}/`;
+  title = `Window Cleaning in ${city.name}, ${site.stateAbbr} | DMWC`;
+  description = `Window cleaning in ${city.name}, ${site.stateAbbr}. Family-owned, licensed, and insured residential and commercial window cleaning. Call ${site.phoneDisplay} for a free quote.`;
+  jsonld = [
+    { ...localBusinessSchema, areaServed: [{ '@type': 'City', name: city.name }] },
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Service Area', path: '/service-area/' },
+      { name: city.name, path },
+    ]),
+  ];
+}
+
+const service = props.service;
+const otherServices = kind === 'service' ? services.filter((s) => s.slug !== service.slug) : [];
+---
+<Layout title={title} description={description} path={path} jsonld={jsonld}>
+  {kind === 'city' ? (
+    <LocationPage city={props.city} />
+  ) : (
+    <>
+      <section class="hero hero--page" style={`background-image:url('${service.heroImage}');`}>
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb" style="color:rgba(255,255,255,0.8);">
+            <a href="/" style="color:rgba(255,255,255,0.8);">Home</a> &rsaquo;
+            <a href="/services/" style="color:rgba(255,255,255,0.8);">Services</a> &rsaquo; {service.name}
+          </nav>
+          <h1>{service.name} in {site.primaryCity}</h1>
+          <p class="subhead">{service.heroSubhead}</p>
+          <div class="cta-row">
+            <a href="/contact/" class="btn btn-primary">Get a Free Quote</a>
+            <a href={`tel:${site.phoneE164}`} class="btn btn-outline-white">Call {site.phoneDisplay}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" style="max-width:820px;">
+          <div class="prose">
+            <h2>What Is {service.name}?</h2>
+            {service.whatIs.map((p: string) => (<p class="lead">{p}</p>))}
+
+            <h2>Signs You Need {service.name}</h2>
+            <ul class="check-list">
+              {service.signs.map((s: string) => (<li>{s}</li>))}
+            </ul>
+
+            <h2>Our {service.name} Process</h2>
+            <ol class="step-list">
+              {service.process.map((p: string) => (<li>{p}</li>))}
+            </ol>
+
+            <h2>{service.name} Pricing in Des Moines</h2>
+            <div class="price-box">
+              <p style="margin-bottom:1rem;">{service.pricing}</p>
+              <strong style="color:var(--navy);">What affects your price:</strong>
+              <ul class="check-list" style="margin-top:0.6rem;">
+                {service.pricingFactors.map((f: string) => (<li>{f}</li>))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--mist">
+        <div class="container" style="max-width:820px;">
+          <div class="section__intro">
+            <span class="eyebrow">FAQ</span>
+            <h2>{service.name} Questions</h2>
+          </div>
+          <div class="faq">
+            {service.faqs.map((f: { q: string; a: string }) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__intro">
+            <h2>{service.name} Across the Des Moines Metro</h2>
+            <p>We provide {service.name.toLowerCase()} throughout the {site.metroName}, including:</p>
+          </div>
+          <div class="city-grid">
+            {cities.map((c) => (<a href={`/${c.slug}/`}>{c.name}</a>))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--sky">
+        <div class="container">
+          <div class="section__intro"><h2>Other Services We Offer</h2></div>
+          <div class="grid grid-4">
+            {otherServices.map((s) => (
+              <a href={`/${s.slug}/`} class="card" style="text-decoration:none;">
+                <div class="card__icon"><svg viewBox="0 0 24 24"><path d={s.icon} /></svg></div>
+                <h3 style="font-size:1.15rem;">{s.name}</h3>
+                <span class="learn-more">Learn more &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--navy" id="quote">
+        <div class="container">
+          <div class="split">
+            <div>
+              <h2>Request a Free {service.name} Quote</h2>
+              <p style="font-size:1.15rem;">
+                Tell us about your job and we will get you a clear, no-pressure quote for {service.name.toLowerCase()} in
+                the {site.metroName}. Or call <a href={`tel:${site.phoneE164}`} style="color:var(--aqua);font-weight:700;">{site.phoneDisplay}</a>.
+              </p>
+            </div>
+            <div class="card" style="border:none;"><QuoteForm /></div>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+</Layout>

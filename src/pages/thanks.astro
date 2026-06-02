@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+
+const title = 'Thank You | Des Moines Window Cleaners';
+const description = 'Thank you for contacting Des Moines Window Cleaners. We will be in touch shortly with your free quote.';
+---
+<Layout title={title} description={description} path="/thanks/">
+  <section class="section section--mist" style="min-height:60vh;display:flex;align-items:center;">
+    <div class="container text-center" style="max-width:640px;">
+      <div style="font-size:3rem;color:var(--aqua);margin-bottom:0.5rem;">&#10003;</div>
+      <h1>Thank You!</h1>
+      <p class="lead">
+        We have received your request and will get back to you shortly with a free, no-pressure quote. If you need
+        us sooner, give us a call at <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a>.
+      </p>
+      <div class="cta-row" style="justify-content:center;margin-top:1.5rem;">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/services/" class="btn btn-outline-navy">View Our Services</a>
+      </div>
+    </div>
+  </section>
+</Layout>

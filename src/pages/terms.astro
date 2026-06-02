@@ -1,0 +1,46 @@
+---
+import LegalLayout from '../components/LegalLayout.astro';
+import { site } from '../data/site';
+const effectiveDate = 'June 2, 2026';
+---
+<LegalLayout
+  title="Terms of Service | Des Moines Window Cleaners"
+  description="Terms of service for the Des Moines Window Cleaners website. Please read these terms covering site use, quotes, liability, and governing law before using our site."
+  path="/terms/"
+  heading="Terms of Service"
+  pageName="Terms of Service"
+>
+  <p><strong>Effective date:</strong> {effectiveDate}</p>
+  <p>
+    These terms govern your use of the Des Moines Window Cleaners website. By using this site, you agree to these
+    terms.
+  </p>
+
+  <h2>Acceptance of Terms</h2>
+  <p>By accessing or using this website, you accept these terms of service. If you do not agree, please do not use the site.</p>
+
+  <h2>Our Services</h2>
+  <p>
+    This website provides information about our window and exterior cleaning services. Any quotes or estimates we
+    provide are not binding contracts. Final pricing is confirmed after we assess the job. Scheduling and service
+    are subject to availability and a separate agreement.
+  </p>
+
+  <h2>Limitation of Liability</h2>
+  <p>
+    The information on this site is provided "as is" without warranties of any kind. We are not liable for any
+    damages arising from your use of, or inability to use, this website.
+  </p>
+
+  <h2>Intellectual Property</h2>
+  <p>
+    All content on this site, including text, images, and our logo, is owned by Des Moines Window Cleaners and may
+    not be copied or reused without permission.
+  </p>
+
+  <h2>Governing Law</h2>
+  <p>These terms are governed by the laws of the State of Iowa.</p>
+
+  <h2>Contact Us</h2>
+  <p>Questions about these terms? Email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</LegalLayout>

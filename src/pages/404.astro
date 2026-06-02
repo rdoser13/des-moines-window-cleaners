@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+
+const title = 'Page Not Found | Des Moines Window Cleaners';
+const description = 'The page you are looking for could not be found. Explore our window cleaning services across the Des Moines metro.';
+---
+<Layout title={title} description={description} path="/404">
+  <section class="section section--mist" style="min-height:60vh;display:flex;align-items:center;">
+    <div class="container text-center" style="max-width:680px;">
+      <p class="eyebrow">404</p>
+      <h1>This Page Could Not Be Found</h1>
+      <p class="lead">
+        The page you were looking for may have moved. Let us point you back in the right direction.
+      </p>
+      <div class="cta-row" style="justify-content:center;margin:1.5rem 0;">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href={`tel:${site.phoneE164}`} class="btn btn-outline-navy">Call {site.phoneDisplay}</a>
+      </div>
+      <p style="color:var(--slate);">Popular pages:</p>
+      <div class="city-grid">
+        {services.map((s) => (<a href={`/${s.slug}/`}>{s.name}</a>))}
+        <a href="/services/">All Services</a>
+        <a href="/service-area/">Service Area</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </section>
+</Layout>

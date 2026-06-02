@@ -1,0 +1,87 @@
+---
+import QuoteForm from './QuoteForm.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+import type { City } from '../data/cities';
+
+export interface Props { city: City; }
+const { city } = Astro.props;
+---
+<section class="hero hero--page" style={`background-image:url('${city.heroImage}');`}>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="color:rgba(255,255,255,0.8);">
+      <a href="/" style="color:rgba(255,255,255,0.8);">Home</a> &rsaquo;
+      <a href="/service-area/" style="color:rgba(255,255,255,0.8);">Service Area</a> &rsaquo; {city.name}
+    </nav>
+    <h1>Window Cleaning in {city.name}, {site.stateAbbr}</h1>
+    <p class="subhead">
+      Family-owned, licensed and insured window and exterior cleaning for homes and businesses in {city.name}.
+    </p>
+    <div class="cta-row">
+      <a href="/contact/" class="btn btn-primary">Get a Free Quote</a>
+      <a href={`tel:${site.phoneE164}`} class="btn btn-outline-white">Call {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+
+<!-- City-specific intro (unique content) -->
+<section class="section">
+  <div class="container" style="max-width:820px;">
+    <div class="prose">
+      <h2>Local Window Cleaning You Can Trust in {city.name}</h2>
+      {city.intro.map((p) => (<p class="lead">{p}</p>))}
+    </div>
+  </div>
+</section>
+
+<!-- Stacked service H2s -->
+<section class="section section--mist">
+  <div class="container" style="max-width:820px;">
+    <div class="section__intro">
+      <span class="eyebrow">Our Services</span>
+      <h2>Window &amp; Exterior Cleaning Services in {city.name}</h2>
+    </div>
+    <div class="prose">
+      {services.map((s) => (
+        <div style="margin-bottom:1.6rem;">
+          <h3><a href={`/${s.slug}/`}>{s.shortName} in {city.name}</a></h3>
+          <p style="color:var(--slate);">{s.locationBlurb} for {city.name} homes and businesses. <a href={`/${s.slug}/`}>Learn more about {s.shortName.toLowerCase()} &rarr;</a></p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Neighborhoods -->
+<section class="section">
+  <div class="container">
+    <div class="section__intro">
+      <h2>Neighborhoods We Serve in {city.name}</h2>
+      <p>{city.localNote}</p>
+    </div>
+    <div class="city-grid">
+      {city.neighborhoods.map((n) => (<span style="display:block;background:#fff;border:1px solid var(--light-gray);border-radius:10px;padding:0.85rem 1rem;font-weight:600;color:var(--navy);text-align:center;">{n}</span>))}
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="section section--navy" id="quote">
+  <div class="container">
+    <div class="split">
+      <div>
+        <h2>Get a Free Quote in {city.name}</h2>
+        <p style="font-size:1.15rem;">
+          Tell us about your home or business in {city.name} and we will get you a clear, no-pressure quote.
+          Or call <a href={`tel:${site.phoneE164}`} style="color:var(--aqua);font-weight:700;">{site.phoneDisplay}</a>.
+        </p>
+        <div class="trust-strip">
+          {site.trustPoints.map((t) => (
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{t}</span>
+          ))}
+        </div>
+      </div>
+      <div class="card" style="border:none;"><QuoteForm /></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,153 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+import { cities, additionalCities } from '../data/cities';
+import { localBusinessSchema } from '../data/schema';
+
+const title = 'Des Moines Window Cleaners | Window Cleaning Services';
+const description =
+  'Family-owned Des Moines window cleaners serving homes and businesses across the metro. Licensed, insured, and streak-free. Call (515) 314-2280 for a free quote.';
+
+const trust = site.trustPoints;
+const whyUs = [
+  ['Family-owned and local', 'We live and work in the Des Moines metro. When you call, you reach the family that does the work, not a call center.'],
+  ['Licensed and fully insured', 'Your home and our crew are protected on every job. We carry full insurance and are happy to show proof.'],
+  ['Streak-free, careful work', 'We use professional equipment and water-fed poles, and we work carefully around your landscaping, siding, and screens.'],
+  ['Clear, honest pricing', 'You get the full price up front before we start. No hidden fees and no pressure.'],
+  ['Residential and commercial', 'From single-story homes to multi-story offices and storefronts, we clean it all across the metro.'],
+  ['Reliable scheduling', 'We show up when we say we will and keep you informed. Dependable service is the whole point.'],
+];
+const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+---
+<Layout title={title} description={description} path="/" jsonld={[localBusinessSchema]}>
+  <!-- Hero -->
+  <section class="hero" style="background-image:url('/images/window-cleaning-des-moines-residential-crew.jpg');">
+    <div class="container">
+      <h1>Window Cleaning in Des Moines You Can Trust</h1>
+      <p class="subhead">
+        Family-owned, fully licensed and insured window cleaners serving homes and businesses across the
+        {site.metroName}. Clear windows. Local service. Work you can trust.
+      </p>
+      <div class="cta-row">
+        <a href="/contact/" class="btn btn-primary">Get a Free Quote</a>
+        <a href={`tel:${site.phoneE164}`} class="btn btn-outline-white">Call {site.phoneDisplay}</a>
+      </div>
+      <div class="trust-strip">
+        {trust.map((t) => (
+          <span><Fragment set:html={checkIcon} />{t}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section__intro">
+        <span class="eyebrow">What We Do</span>
+        <h2>Window Cleaning Services in Des Moines</h2>
+        <p>
+          From streak-free home windows to scheduled commercial cleaning, we keep glass and exteriors clear across
+          the {site.metroName}.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {services.map((s) => (
+          <a href={`/${s.slug}/`} class="card" style="text-decoration:none;">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d={s.icon} /></svg></div>
+            <h3>{s.name}</h3>
+            <p>{s.cardBlurb}</p>
+            <span class="learn-more">Learn more &rarr;</span>
+          </a>
+        ))}
+        <a href="/services/" class="card" style="text-decoration:none;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;">
+          <h3 style="color:#fff;">See All Services</h3>
+          <p style="color:rgba(255,255,255,0.85);">Interior, exterior, and storefront cleaning too. View our full service list.</p>
+          <span class="learn-more" style="color:var(--aqua);">View all &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About snippet -->
+  <section class="section">
+    <div class="container split">
+      <img src="/images/clean-home-exterior-des-moines-window-cleaners.jpg" alt="Clean home exterior with bright windows in the Des Moines metro" loading="lazy" decoding="async" width="700" height="467" />
+      <div>
+        <span class="eyebrow">About Us</span>
+        <h2>Trusted Window Cleaning in the Des Moines Metro Since 2020</h2>
+        <p>
+          Des Moines Window Cleaners is a family-owned window and exterior cleaning company serving the
+          {site.metroName}. For 5 years we have brought reliable service, careful work, and clear communication
+          to every home and business we clean.
+        </p>
+        <p>
+          We treat your property like our own. That means protecting your landscaping, working safely around your
+          siding and gutters, and leaving you with the clear, streak-free results we would want on our own windows.
+          We are fully licensed and insured, and we are local, so the people who answer the phone are the people who
+          do the work.
+        </p>
+        <a href="/about/" class="btn btn-outline-navy">More About Our Family Business</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section__intro">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2>Why Des Moines Chooses Des Moines Window Cleaners</h2>
+      </div>
+      <div class="grid grid-3">
+        {whyUs.map(([h, p]) => (
+          <div class="card">
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="section section--sky">
+    <div class="container">
+      <div class="section__intro">
+        <span class="eyebrow">Service Area</span>
+        <h2>Serving Des Moines and Surrounding Areas</h2>
+        <p>We clean windows and exteriors for homes and businesses across the {site.metroName}.</p>
+      </div>
+      <div class="city-grid">
+        {cities.map((c) => (<a href={`/${c.slug}/`}>{c.name}</a>))}
+        {additionalCities.map((c) => (<a href="/service-area/">{c}</a>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA with form -->
+  <section class="section section--navy" id="quote">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2>Get a Free Window Cleaning Quote in Des Moines</h2>
+          <p style="font-size:1.15rem;">
+            Tell us about your home or business and we will get you a clear, no-pressure quote. Family-owned,
+            licensed, and insured, serving the entire {site.metroName}.
+          </p>
+          <p style="font-size:1.15rem;">
+            Prefer to talk? Call <a href={`tel:${site.phoneE164}`} style="color:var(--aqua);font-weight:700;">{site.phoneDisplay}</a>.
+          </p>
+          <div class="trust-strip">
+            {trust.map((t) => (<span><Fragment set:html={checkIcon} />{t}</span>))}
+          </div>
+        </div>
+        <div class="card" style="border:none;">
+          <QuoteForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

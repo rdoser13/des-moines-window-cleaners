@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { site } from '../../data/site';
+import { services } from '../../data/services';
+import { breadcrumbSchema } from '../../data/schema';
+
+const title = 'Window Cleaning Services in Des Moines, IA | DMWC';
+const description =
+  'Residential and commercial window cleaning, pressure washing, gutter cleaning, screen cleaning, and more across the Des Moines metro. Call (515) 314-2280.';
+const jsonld = [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }])];
+
+const additionalServices = [
+  ['Interior Window Cleaning', 'We clean the inside of your windows, glass doors, and sills for a clear view and more natural light. Often paired with exterior cleaning.'],
+  ['Exterior Window Cleaning', 'We clean exterior glass with professional equipment and water-fed poles, reaching upper-story windows safely without leaning on your siding.'],
+  ['Storefront Cleaning', 'We keep retail and restaurant storefront glass clear and presentable, on a schedule that fits your business hours.'],
+];
+---
+<Layout title={title} description={description} path="/services/" jsonld={jsonld}>
+  <section class="hero hero--page" style="background-image:url('/images/commercial-window-cleaning-des-moines-glass-entrance.jpg');">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="color:rgba(255,255,255,0.8);">
+        <a href="/" style="color:rgba(255,255,255,0.8);">Home</a> &rsaquo; Services
+      </nav>
+      <h1>Window Cleaning Services in Des Moines</h1>
+      <p class="subhead">
+        Residential and commercial window cleaning, pressure washing, gutter cleaning, and more across the
+        {site.metroName}. Family-owned, licensed, and insured.
+      </p>
+      <div class="cta-row">
+        <a href="/contact/" class="btn btn-primary">Get a Free Quote</a>
+        <a href={`tel:${site.phoneE164}`} class="btn btn-outline-white">Call {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__intro">
+        <span class="eyebrow">Core Services</span>
+        <h2>What We Clean</h2>
+        <p>Every service is backed by careful, streak-free work and clear, up-front pricing.</p>
+      </div>
+      <div class="grid grid-3">
+        {services.map((s) => (
+          <a href={`/${s.slug}/`} class="card" style="text-decoration:none;">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d={s.icon} /></svg></div>
+            <h3>{s.name}</h3>
+            <p>{s.cardBlurb}</p>
+            <span class="learn-more">Learn more &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section__intro">
+        <span class="eyebrow">Also Available</span>
+        <h2>Additional Cleaning Services</h2>
+        <p>These pair naturally with our core services. Ask about them when you request your quote.</p>
+      </div>
+      <div class="grid grid-3">
+        {additionalServices.map(([h, p]) => (
+          <div class="card">
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBlock />
+</Layout>
